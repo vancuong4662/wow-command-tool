@@ -1,0 +1,227 @@
+/* Additional styles for GM Commands Tool */
+
+/* Responsive improvements */
+@media (max-width: 600px) {
+    .command-btn {
+        width: 100%;
+        margin: 4px 0;
+        min-width: unset;
+    }
+    
+    .teleport-zone-btn {
+        width: 100%;
+        margin: 4px 0;
+        min-width: unset;
+    }
+    
+    .location-btn {
+        width: 100%;
+        margin: 2px 0;
+        min-width: unset;
+    }
+    
+    .param-input {
+        margin: 4px 0;
+    }
+    
+    .w3-col.s12.m3,
+    .w3-col.s12.m4,
+    .w3-col.s12.m2 {
+        padding-top: 8px !important;
+    }
+    
+    .w3-row.w3-margin-bottom {
+        margin-bottom: 16px !important;
+    }
+}
+
+/* Better alignment for form elements */
+.w3-row.w3-margin-bottom {
+    margin-bottom: 12px;
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.w3-row .w3-col {
+    padding: 0 4px;
+}
+
+.w3-row .w3-col:first-child {
+    padding-left: 0;
+}
+
+.w3-row .w3-col:last-child {
+    padding-right: 0;
+}
+
+/* Custom top padding for button alignment */
+.w3-padding-top-8 {
+    height: 24px; /* Height of label approximately */
+}
+
+/* Button improvements */
+.command-btn, .teleport-zone-btn, .location-btn {
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.command-btn:hover, .teleport-zone-btn:hover, .location-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    background-color: #bf360c !important; /* Darker deep-orange on hover */
+}
+
+/* Input field improvements */
+.param-input {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    margin: 4px 0;
+}
+
+.param-input:focus {
+    border-color: #ff5722 !important;
+    box-shadow: 0 0 0 2px rgba(255, 87, 34, 0.2);
+    outline: none;
+}
+
+/* Copy feedback animation */
+.copy-feedback {
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Section card improvements */
+.section-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Modal content improvements */
+.modal-main {
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Scrollbar styling for modal */
+.modal-main::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-main::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.modal-main::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+.modal-main::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Icon spacing improvements */
+.fas {
+    margin-right: 8px;
+}
+
+/* Better form spacing */
+.param-input {
+    margin-top: 4px;
+    margin-bottom: 8px;
+}
+
+label {
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* Improved button block behavior */
+.w3-block {
+    width: 100%;
+}
+
+/* Better responsive button layout */
+@media (min-width: 993px) {
+    .command-btn.w3-block {
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Header improvements */
+header h1 {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Footer improvements */
+footer {
+    margin-top: 32px !important;
+}
+
+/* Better spacing for quick action buttons */
+.w3-margin-top .command-btn,
+.w3-margin-top .teleport-zone-btn {
+    margin: 4px 4px 4px 0;
+}
+
+/* Quick save buttons styling */
+#quickSaveButtons .command-btn {
+    margin: 4px 4px 4px 0;
+}
+
+#quickSaveButtons:empty::after {
+    content: "Chưa có location nào được lưu. Bấm 'New Place' để thêm mới.";
+    color: #666;
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* Modal input styling */
+.modal-main input {
+    margin-bottom: 12px;
+}
+
+.modal-main .w3-margin-left {
+    margin-left: 8px !important;
+}
+
+/* Perfect button alignment */
+.w3-col.s12.m3 .command-btn.w3-block,
+.w3-col.s12.m4 .command-btn.w3-block {
+    margin-top: 0;
+}
+
+/* Ensure proper vertical alignment in flex layout */
+@media (min-width: 993px) {
+    .w3-row.w3-margin-bottom > .w3-col:last-child {
+        display: flex;
+        align-items: flex-end;
+    }
+    
+    .w3-row.w3-margin-bottom > .w3-col:last-child > .w3-padding-top-8 {
+        width: 100%;
+    }
+    
+    .w3-row.w3-margin-bottom > .w3-col:last-child > .w3-padding-top-8 > button {
+        width: 100%;
+    }
+}
