@@ -342,6 +342,200 @@ function copyDamageCommand() {
     copyToClipboard(command);
 }
 
+// Import URL Functions
+function openImportURLModal() {
+    document.getElementById('importURLModal').style.display = 'block';
+    // Clear previous input
+    document.getElementById('wowheadURL').value = '';
+    // Focus on input field
+    setTimeout(() => {
+        document.getElementById('wowheadURL').focus();
+    }, 100);
+}
+
+function closeImportURLModal() {
+    document.getElementById('importURLModal').style.display = 'none';
+}
+
+function handleURLEnter(event) {
+    if (event.key === 'Enter') {
+        processWowheadURL();
+    }
+}
+
+function processWowheadURL() {
+    const url = document.getElementById('wowheadURL').value.trim();
+    
+    if (!url) {
+        alert('Vui lòng nhập URL!');
+        return;
+    }
+    
+    // Parse the URL to extract item ID and bonus ID
+    const parseResult = parseWowheadURL(url);
+    
+    if (!parseResult.itemId) {
+        alert('URL không hợp lệ! Vui lòng nhập URL từ Wowhead item page.');
+        return;
+    }
+    
+    // Fill the form with parsed data
+    fillItemForm(parseResult.itemId, parseResult.bonusId);
+    
+    // Close modal
+    closeImportURLModal();
+    
+    // Show success feedback
+    showImportSuccessFeedback(parseResult);
+}
+
+function parseWowheadURL(url) {
+    const result = {
+        itemId: null,
+        bonusId: null
+    };
+    
+    try {
+        // Extract item ID from URL
+        // Pattern: /item=123/ or /item=123/item-name
+        const itemMatch = url.match(/item=(\d+)/);
+        if (itemMatch) {
+            result.itemId = itemMatch[1];
+        }
+        
+        // Extract bonus ID from URL
+        // Pattern: ?bonus=456 or &bonus=456
+        const bonusMatch = url.match(/[?&]bonus=(\d+)/);
+        if (bonusMatch) {
+            result.bonusId = bonusMatch[1];
+        }
+        
+    } catch (error) {
+        console.error('Error parsing URL:', error);
+    }
+    
+    return result;
+}
+
+function fillItemForm(itemId, bonusId) {
+    // Fill item ID
+    document.getElementById('itemId').value = itemId;
+    
+    // Fill bonus ID if available
+    if (bonusId) {
+        document.getElementById('itemBonus').value = bonusId;
+    } else {
+        document.getElementById('itemBonus').value = '';
+    }
+    
+    // Clear quantity (keep default)
+    document.getElementById('itemQuantity').value = '';
+}
+
+function showImportSuccessFeedback(parseResult) {
+    const feedback = document.getElementById('copyFeedback');
+    let message = `<i class="fas fa-check"></i> Đã import Item ID: ${parseResult.itemId}`;
+    
+    if (parseResult.bonusId) {
+        message += `, Bonus ID: ${parseResult.bonusId}`;
+    }
+    
+    feedback.innerHTML = message;
+    feedback.className = 'copy-feedback w3-card-4 w3-round w3-green w3-padding';
+    feedback.style.display = 'block';
+    
+    setTimeout(() => {
+        feedback.style.display = 'none';
+        feedback.innerHTML = '<i class="fas fa-check"></i> Đã copy lệnh vào clipboard!';
+    }, 3000);
+}
+
+// Import Quest URL Functions
+function openImportQuestURLModal() {
+    document.getElementById('importQuestURLModal').style.display = 'block';
+    // Clear previous input
+    document.getElementById('wowheadQuestURL').value = '';
+    // Focus on input field
+    setTimeout(() => {
+        document.getElementById('wowheadQuestURL').focus();
+    }, 100);
+}
+
+function closeImportQuestURLModal() {
+    document.getElementById('importQuestURLModal').style.display = 'none';
+}
+
+function handleQuestURLEnter(event) {
+    if (event.key === 'Enter') {
+        processWowheadQuestURL();
+    }
+}
+
+function processWowheadQuestURL() {
+    const url = document.getElementById('wowheadQuestURL').value.trim();
+    
+    if (!url) {
+        alert('Vui lòng nhập URL!');
+        return;
+    }
+    
+    // Parse the URL to extract quest ID
+    const parseResult = parseWowheadQuestURL(url);
+    
+    if (!parseResult.questId) {
+        alert('URL không hợp lệ! Vui lòng nhập URL từ Wowhead quest page.');
+        return;
+    }
+    
+    // Fill the form with parsed data
+    fillQuestForm(parseResult.questId);
+    
+    // Close modal
+    closeImportQuestURLModal();
+    
+    // Show success feedback
+    showImportQuestSuccessFeedback(parseResult);
+}
+
+function parseWowheadQuestURL(url) {
+    const result = {
+        questId: null
+    };
+    
+    try {
+        // Extract quest ID from URL
+        // Pattern: /quest=123/ or /quest=123/quest-name
+        const questMatch = url.match(/quest=(\d+)/);
+        if (questMatch) {
+            result.questId = questMatch[1];
+        }
+        
+    } catch (error) {
+        console.error('Error parsing quest URL:', error);
+    }
+    
+    return result;
+}
+
+function fillQuestForm(questId) {
+    // Fill quest ID
+    document.getElementById('questId').value = questId;
+}
+
+function showImportQuestSuccessFeedback(parseResult) {
+    const feedback = document.getElementById('copyFeedback');
+    let message = `<i class="fas fa-check"></i> Đã import Quest ID: ${parseResult.questId}`;
+    
+    feedback.innerHTML = message;
+    feedback.className = 'copy-feedback w3-card-4 w3-round w3-green w3-padding';
+    feedback.style.display = 'block';
+    
+    setTimeout(() => {
+        feedback.style.display = 'none';
+        feedback.innerHTML = '<i class="fas fa-check"></i> Đã copy lệnh vào clipboard!';
+    }, 3000);
+}
+
 // Function to open teleport modal
 function openTeleportModal(zone) {
     const zoneData = teleportLocations[zone];

@@ -204,6 +204,57 @@ footer {
     margin-left: 8px !important;
 }
 
+/* Import URL Modal specific styling */
+#importURLModal .w3-modal-content {
+    max-width: 500px;
+    margin: auto;
+    margin-top: 10%;
+}
+
+#importURLModal input[type="text"] {
+    font-family: monospace;
+    font-size: 14px;
+}
+
+#importURLModal .w3-small {
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+/* Enhanced feedback for import success */
+.copy-feedback.import-success {
+    background-color: #4CAF50 !important;
+    animation: slideInRight 0.4s ease-out;
+}
+
+/* Modal close button styling */
+.w3-modal .w3-display-topright {
+    font-size: 24px !important;
+    line-height: 1;
+    padding: 8px 12px !important;
+    transition: background-color 0.3s ease;
+}
+
+.w3-modal .w3-display-topright:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Better button styling in modals */
+.w3-modal button.w3-deep-orange {
+    transition: all 0.3s ease;
+}
+
+.w3-modal button.w3-deep-orange:hover {
+    background-color: #bf360c !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.w3-modal button.w3-grey:hover {
+    background-color: #424242 !important;
+}
+
 /* Perfect button alignment */
 .w3-col.s12.m3 .command-btn.w3-block,
 .w3-col.s12.m4 .command-btn.w3-block {
